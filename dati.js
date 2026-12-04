@@ -195,18 +195,21 @@ const DATI = {
   // Foto in alto (accanto al titolo): file nella cartella foto/ + descrizione.
   // file "" = illustrazione segnaposto. Foto prese dall’Instagram del locale.
   foto: {
-    grande:   { file: "pancake-pistacchio-frutta.jpg", descrizione: "Pancake al pistacchio con frutta fresca" },
+    grande:   { file: "pancake-pistacchio-frutta.jpg", descrizione: "Pancake al pistacchio con frutta fresca", posizione: "75% 50%" },
     piccola1: { file: "focaccia.jpg",                  descrizione: "Focacce farcite sul bancone, con il logo Regina" },
     piccola2: { file: "cappuccino.jpg",                descrizione: "Cappuccino con cuore di latte" },
   },
 
   // Galleria in fondo al menu: file nella cartella foto/ + descrizione (serve anche a chi non vede).
+  // posizione (facoltativa, anche per le foto in alto): quale parte della foto mostrare nel riquadro,
+  //   "orizzontale verticale" in %. "50% 50%" = centro; "50% 10%" = parte alta; "50% 80%" = parte bassa;
+  //   "75% 50%" = più verso destra. Se manca, la foto è centrata.
   // Per togliere la galleria, lascia la lista vuota: galleria: [],
   galleria: [
     { file: "pancake-gelato.jpg",     descrizione: "Pancake con gelato, fragole e mirtilli" },
-    { file: "brioche-esperienza.jpg", descrizione: "Brioche farcita con crema, panna e fragole" },
+    { file: "brioche-esperienza.jpg", descrizione: "Brioche farcita con crema, panna e fragole", posizione: "50% 80%" },
     { file: "spritz-tramonto.jpg",    descrizione: "Quattro spritz pronti per l’aperitivo" },
-    { file: "pancake-goduria.jpg",    descrizione: "Pancake al cioccolato con pere e frutta" },
+    { file: "pancake-goduria.jpg",    descrizione: "Pancake al cioccolato con pere e frutta", posizione: "50% 0%" },
     { file: "colazione-dolce.jpg",    descrizione: "Cornetto con crema e lamponi" },
     { file: "mix-salato.jpg",         descrizione: "Vassoio di brioche, focaccia e salatini" },
   ],

@@ -142,7 +142,7 @@ footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12
   .hero,.story .wrap,.story .wrap.con-foto,.where{grid-template-columns:minmax(0,1fr)}
   .story .wrap{gap:32px}
   .staff{order:2; max-width:520px}
-  .staff img{aspect-ratio:4/3; object-position:50% 30%}
+  .staff img{aspect-ratio:1/1; object-position:50% 60%}
   .spec-list{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{padding-top:40px; gap:40px}
   .mosaic{grid-template-rows:180px 180px}
@@ -483,6 +483,7 @@ header.aperto .menu-btn .ic-chiudi{display:inline}
     if (!g.file) return;
     var li = el("li"), img = new Image();
     img.src = "foto/" + g.file; img.alt = g.descrizione || ""; img.loading = "lazy";
+    if (g.posizione) img.style.objectPosition = g.posizione;
     li.appendChild(img); gal.appendChild(li);
   });
   if (!gal.children.length) gal.remove();
@@ -494,6 +495,7 @@ header.aperto .menu-btn .ic-chiudi{display:inline}
     var img = new Image();
     img.src = "foto/" + f.file;
     img.alt = f.descrizione || "";
+    if (f.posizione) img.style.objectPosition = f.posizione;
     img.loading = "lazy";
     img.onload = function () { tile.classList.add("has-photo"); };
     tile.appendChild(img);
