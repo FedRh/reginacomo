@@ -1,0 +1,8 @@
+Font usati dal sito, scaricati da Google Fonts e distribuiti con la SIL Open Font License, versione 1.1
+(testo della licenza: https://openfontlicense.org/open-font-license-official-text/).
+
+- Cinzel – Natanael Gama
+- Cormorant Garamond – Christian Thalmann (Catharsis Fonts)
+- DM Sans – Colophon Foundry, Jonny Pinhorn, Indian Type Foundry
+
+I file .woff2 contengono solo i caratteri latini (latin e latin-ext).

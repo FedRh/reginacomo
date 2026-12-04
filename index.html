@@ -12,9 +12,7 @@
 <link rel="canonical" href="https://reginacomo.it/">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3F1EC'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='400' fill='%231C1B19'%3ER%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="font/font.css">
 <style>
 /* Palette "marmo": sempre chiara, nessuna versione scura (scelta della titolare). */
 :root{
@@ -104,7 +102,9 @@ nav .btn{min-height:44px; padding:0 18px}
 .cols:not(.menu-compatto) > div{break-inside:avoid; margin-bottom:44px}
 .cols:not(.menu-compatto) .row{padding:11px 0}
 .menu-toggle{display:flex; justify-content:center; margin-top:40px}
-button.btn{font:inherit; font-weight:500; background:none; cursor:pointer}
+button.btn{font:inherit; font-weight:500; cursor:pointer}
+button.btn-line{background:none}
+button.btn-fill{border:0}
 .gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:56px 0 0; padding:0; list-style:none}
 .gallery li{aspect-ratio:1/1; border-radius:22px; overflow:hidden; background:var(--ph1)}
 .gallery img{width:100%; height:100%; object-fit:cover; display:block}
@@ -136,8 +136,15 @@ dd small{display:block; color:var(--muted); font-size:14px; margin-top:4px}
 .map{border-radius:22px; background:var(--ph3); min-height:400px; position:relative; overflow:hidden}
 .map svg,.map iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
 .map small{position:absolute; left:16px; bottom:12px; font-size:12px; color:var(--muted)}
+/* Mappa Google caricata solo su richiesta: niente cookie di terzi all'apertura del sito */
+.map-cta{position:absolute; left:16px; right:16px; bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+.map-cta p{margin:0; flex:1 1 240px; font-size:14px; line-height:1.45; color:var(--muted)}
+.map-cta a{color:var(--ink)}
+.map-cta .btn{min-height:44px; padding:0 20px; font-size:15px}
+.map.caricata .map-cta{display:none}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:28px; padding-bottom:28px; color:var(--muted); font-size:14px}
+footer .footer-link{color:var(--muted); text-underline-offset:3px}
 @media (max-width: 900px){
   .hero,.story .wrap,.story .wrap.con-foto,.where{grid-template-columns:minmax(0,1fr)}
   .story .wrap{gap:32px}
@@ -336,8 +343,10 @@ header.aperto .menu-btn .ic-chiudi{display:inline}
           <circle cx="0" cy="-44" r="9" fill="#FAF9F6"/>
         </g>
       </svg>
-      <iframe title="Mappa: Bar Regina, Via Borgo Vico 19, Como" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-        src="https://www.google.com/maps?q=Bar+Regina,+Via+Borgo+Vico+19,+22100+Como&hl=it&z=16&output=embed"></iframe>
+      <div class="map-cta">
+        <p>La mappa interattiva è di Google Maps: si carica solo se la chiedi, e in quel caso Google riceve alcuni dati della tua visita (<a href="privacy.html">privacy</a>).</p>
+        <button type="button" class="btn btn-fill" id="mappa-carica">Mostra la mappa</button>
+      </div>
     </div>
   </section>
 </main>
@@ -346,6 +355,7 @@ header.aperto .menu-btn .ic-chiudi{display:inline}
   <div class="wrap">
     <span class="logo" style="font-size:20px">REGINA</span>
     <span id="footer-info"></span>
+    <a class="footer-link" href="privacy.html">Privacy e cookie</a>
   </div>
 </footer>
 
@@ -372,6 +382,16 @@ header.aperto .menu-btn .ic-chiudi{display:inline}
   });
   document.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", chiudiMenu); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudiMenu(); });
+
+  // Mappa Google: si carica solo quando il visitatore la chiede
+  var mappaBtn = $("#mappa-carica");
+  if (mappaBtn) mappaBtn.addEventListener("click", function () {
+    var box = document.querySelector(".map"), f = document.createElement("iframe");
+    f.title = "Mappa: Bar Regina, Via Borgo Vico 19, Como";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    f.src = "https://www.google.com/maps?q=Bar+Regina,+Via+Borgo+Vico+19,+22100+Como&hl=it&z=16&output=embed";
+    box.appendChild(f); box.classList.add("caricata");
+  });
 
   // Contatti e link
   document.querySelectorAll("[data-tel]").forEach(function (a) {
