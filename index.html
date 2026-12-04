@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bar Regina – Caffè e brioche in Borgo Vico, Como</title>
+<meta name="description" content="Bar Regina, Via Borgo Vico 19, Como. Colazione, brioche farcite al momento e pancake a pochi passi dalla stazione di Como San Giovanni.">
+<meta property="og:title" content="Bar Regina – Como">
+<meta property="og:description" content="Colazione, pancake e brioche farcite al momento, a due passi dalla stazione di Como San Giovanni.">
+<meta property="og:image" content="https://reginacomo.it/foto/pancake-pistacchio-frutta.jpg">
+<meta property="og:url" content="https://reginacomo.it/">
+<link rel="canonical" href="https://reginacomo.it/">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F3F1EC'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='38' font-weight='400' fill='%231C1B19'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Palette "marmo": sempre chiara, nessuna versione scura (scelta della titolare). */
+:root{
+  --bg:#F3F1EC;       /* marmo, sfondo principale */
+  --surface:#FAF9F6;  /* marmo chiaro, schede */
+  --band:#EAE7E0;     /* marmo profondo, fasce */
+  --dark:#E6E2DA;     /* sezione "Chi siamo" */
+  --line:#D8D3CB;     /* venatura, bordi */
+  --muted:#6B665E;    /* grigio pietra, testi secondari */
+  --ink:#1C1B19;      /* nero, testi e pulsanti */
+  --accent:#1C1B19; --accent-ink:#FAF9F6;
+  --brass:#A8875A;    /* ottone, solo dettagli */
+  --ph1:#E4DFD6; --ph2:#DDD7CC; --ph3:#E9E5DE;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif; font-size:17px; line-height:1.55}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:10; background:var(--bg)}
+img,svg{max-width:100%}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent); outline-offset:3px; border-radius:6px}
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px}
+.serif{font-family:"Cinzel",Georgia,serif}
+header{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--bg); border-bottom:1px solid var(--line)}
+.bar{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 24px; padding-top:14px; padding-bottom:14px}
+.logo{font-family:"Cinzel",Georgia,serif; font-weight:500; font-size:25px; letter-spacing:.24em; color:var(--ink); text-decoration:none}
+nav{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; font-size:15px}
+nav a{color:var(--ink); text-decoration:none}
+nav a:hover{text-decoration:underline; text-underline-offset:4px}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0 24px; border-radius:999px; font-weight:500; text-decoration:none; font-size:16px}
+.btn-fill{background:var(--accent); color:var(--accent-ink)}
+.btn-fill:hover{opacity:.88}
+.btn-line{border:1.5px solid var(--ink); color:var(--ink)}
+.btn-line:hover{background:var(--surface)}
+nav .btn{min-height:44px; padding:0 18px}
+.hero{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:56px; align-items:center; padding-top:64px; padding-bottom:80px}
+.hero h1{margin:0; font-family:"Cinzel",Georgia,serif; font-weight:400; font-size:clamp(46px,7.6vw,104px); line-height:1; letter-spacing:.06em}
+.hero h1 span{display:block; font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-style:italic; font-size:.42em; letter-spacing:0; color:var(--brass); margin-top:14px}
+.lead{margin:28px 0 32px; font-size:20px; color:var(--muted); max-width:32ch}
+.ctas{display:flex; flex-wrap:wrap; gap:12px}
+.rating{display:flex; align-items:center; gap:14px; margin-top:32px; color:var(--muted); font-size:15px}
+.rating strong{font-variant-numeric:lining-nums; font-family:"Cormorant Garamond",Georgia,serif; font-size:50px; color:var(--ink); font-weight:600; line-height:1}
+.stars{color:var(--brass); letter-spacing:2px; font-size:16px}
+.mosaic{display:grid; grid-template-columns:3fr 2fr; grid-template-rows:240px 240px; gap:14px}
+.tile{border-radius:22px; overflow:hidden; position:relative; display:flex; align-items:center; justify-content:center}
+.tile svg{width:62%; height:auto}
+.tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+.tile small{position:absolute; left:16px; bottom:12px; font-size:12px; color:var(--muted)}
+.tile.has-photo small{display:none}
+.t1{grid-row:1 / 3; background:var(--ph3)}
+.t2{background:var(--ph1)}
+.t3{background:var(--ph2)}
+.story{background:var(--dark)}
+.story .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:56px; padding-top:96px; padding-bottom:96px}
+.story .wrap.con-foto{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); align-items:center}
+.story .wrap.con-foto h2{margin-bottom:28px}
+.story h2{margin:0; font-family:"Cinzel",Georgia,serif; font-weight:400; font-size:clamp(30px,3.6vw,46px); line-height:1.18; letter-spacing:.03em}
+.story p{margin:0 0 18px; font-size:19px; line-height:1.7; color:#5E5952; max-width:58ch}
+.since{margin:0 0 14px; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:26px; color:var(--brass)}
+.staff{margin:0; padding:0; background:none; border-radius:0; display:block; width:100%; max-width:460px}
+.staff img{width:100%; aspect-ratio:4/5; object-fit:cover; object-position:50% 25%; border-radius:22px; display:block; background:var(--ph1)}
+.staff figcaption{margin-top:12px; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:21px; color:var(--brass)}
+.spec{padding-top:96px; padding-bottom:40px}
+.spec-list{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px; border-top:1px solid var(--line); padding-top:36px}
+.spec-list h3{margin:14px 0 8px; font-size:19px}
+.spec-list p{margin:0; color:var(--muted); font-size:15.5px}
+.spec-list svg{width:34px; height:34px; color:var(--brass)}
+.menu{padding-top:64px; padding-bottom:96px}
+.head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:32px}
+.head h2{margin:0; font-family:"Cinzel",Georgia,serif; font-weight:400; font-size:clamp(30px,3.6vw,46px); letter-spacing:.04em}
+.head p{margin:0; color:var(--muted); font-size:15px}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:48px 56px; align-items:start}
+.cols h3{margin:0 0 6px; font-size:16px; color:var(--accent); font-weight:700}
+.row{display:flex; justify-content:space-between; gap:16px; padding:15px 0; border-bottom:1px solid var(--line)}
+.row span:last-child{color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap}
+.row small{display:block; margin-top:2px; color:var(--muted); font-size:14px; line-height:1.4}
+.cat-legenda{margin:0 0 4px; color:var(--muted); font-size:13.5px}
+.cat-nota{margin:12px 0 0; color:var(--muted); font-size:13.5px; line-height:1.5}
+.menu-compatto .extra{display:none}
+/* Menu completo: colonne "a giornale", le categorie si impilano senza buchi */
+.cols:not(.menu-compatto){display:block; columns:3 280px; column-gap:56px}
+.cols:not(.menu-compatto) > div{break-inside:avoid; margin-bottom:44px}
+.cols:not(.menu-compatto) .row{padding:11px 0}
+.menu-toggle{display:flex; justify-content:center; margin-top:40px}
+button.btn{font:inherit; font-weight:500; background:none; cursor:pointer}
+.gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:56px 0 0; padding:0; list-style:none}
+.gallery li{aspect-ratio:1/1; border-radius:22px; overflow:hidden; background:var(--ph1)}
+.gallery img{width:100%; height:100%; object-fit:cover; display:block}
+.services{padding-top:24px; padding-bottom:96px}
+.services .intro{margin:0 0 32px; color:var(--muted); font-size:19px; max-width:52ch}
+.svc{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:0; padding:0; list-style:none}
+.svc li{background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:28px}
+.svc svg{width:34px; height:34px; color:var(--brass)}
+.svc h3{margin:14px 0 8px; font-size:19px}
+.svc p{margin:0; color:var(--muted); font-size:15.5px}
+.svc-cta{display:flex; flex-wrap:wrap; align-items:center; gap:16px 28px; margin-top:32px}
+.svc-cta p{margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:22px; max-width:46ch}
+.reviews{background:var(--band)}
+.reviews .wrap{padding-top:96px; padding-bottom:96px}
+.quotes{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:20px}
+figure{margin:0; background:var(--surface); border-radius:22px; padding:32px; display:flex; flex-direction:column; gap:18px}
+blockquote{margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:27px; line-height:1.3}
+figcaption{color:var(--muted); font-size:15px}
+.where{padding-top:96px; padding-bottom:96px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:56px}
+.where h2{margin:0 0 28px; font-family:"Cinzel",Georgia,serif; font-weight:400; font-size:clamp(30px,3.6vw,46px); letter-spacing:.04em}
+dl{margin:0 0 32px; display:grid; gap:22px}
+dt{font-size:15px; color:var(--accent); font-weight:700}
+dd{margin:4px 0 0; font-size:19px}
+dd small{display:block; color:var(--muted); font-size:14px; margin-top:4px}
+.hours{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:2px; font-family:"Cormorant Garamond",Georgia,serif; font-size:21px; font-weight:500; max-width:340px}
+.hours li{display:flex; justify-content:space-between; gap:16px}
+.hours li span:last-child{font-variant-numeric:lining-nums tabular-nums}
+.hours li.today{font-weight:700}
+.map{border-radius:22px; background:var(--ph3); min-height:400px; position:relative; overflow:hidden}
+.map svg,.map iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+.map small{position:absolute; left:16px; bottom:12px; font-size:12px; color:var(--muted)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; padding-top:28px; padding-bottom:28px; color:var(--muted); font-size:14px}
+@media (max-width: 900px){
+  .hero,.story .wrap,.story .wrap.con-foto,.where{grid-template-columns:minmax(0,1fr)}
+  .story .wrap{gap:32px}
+  .staff{order:2; max-width:520px}
+  .staff img{aspect-ratio:4/3; object-position:50% 30%}
+  .spec-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding-top:40px; gap:40px}
+  .mosaic{grid-template-rows:180px 180px}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 150px)}
+}
+/* Solo telefono: barra su una riga (logo, Chiama, menu a tendina). Il desktop non cambia. */
+.solo-mobile{display:none}
+.menu-btn{width:44px; height:44px; padding:0; border:1.5px solid var(--ink); border-radius:999px; background:none; color:var(--ink); cursor:pointer; align-items:center; justify-content:center}
+.menu-btn svg{width:22px; height:22px}
+.menu-btn .ic-chiudi{display:none}
+header.aperto .menu-btn .ic-apri{display:none}
+header.aperto .menu-btn .ic-chiudi{display:inline}
+@media (max-width: 760px){
+  .bar{flex-wrap:wrap; gap:10px; padding-top:12px; padding-bottom:12px}
+  .logo{margin-right:auto; font-size:23px}
+  .solo-mobile{display:inline-flex}
+  .bar > .btn{min-height:44px; padding:0 18px}
+  nav{display:none; flex-basis:100%; flex-direction:column; align-items:stretch; gap:0; font-size:17px; padding-bottom:4px}
+  header.aperto nav{display:flex}
+  nav a{padding:13px 0; border-top:1px solid var(--line)}
+  nav .btn{display:none}
+  html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 84px)}
+}
+@media (max-width: 520px){
+  .spec-list{grid-template-columns:minmax(0,1fr)}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  nav{gap:4px 16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">REGINA</a>
+    <a class="btn btn-fill solo-mobile" data-tel href="#">Chiama</a>
+    <button type="button" class="menu-btn solo-mobile" aria-controls="nav-principale" aria-expanded="false" aria-label="Apri il menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="ic-apri" d="M4 7h16M4 12h16M4 17h16"/><path class="ic-chiudi" d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav id="nav-principale" aria-label="Navigazione principale">
+      <a href="#storia">Chi siamo</a>
+      <a href="#menu">Menu</a>
+      <a href="#eventi">Eventi</a>
+      <a href="#recensioni">Recensioni</a>
+      <a href="#dove">Dove siamo</a>
+      <a class="btn btn-fill" data-tel href="#">Chiama</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>Bar Regina<span>colazione e pancake in Borgo Vico</span></h1>
+      <p class="lead">Pancake, brioche farcite al momento e un cappuccino fatto bene, a due passi dalla stazione di Como San Giovanni.</p>
+      <div class="ctas">
+        <a class="btn btn-fill" data-maps href="#" target="_blank" rel="noopener">Indicazioni</a>
+        <a class="btn btn-line" data-tel data-tel-text href="#"></a>
+      </div>
+      <div class="rating">
+        <strong id="voto"></strong>
+        <span><span class="stars" aria-label="5 stelle su 5">★★★★★</span><br><span id="num-recensioni"></span> recensioni su Google</span>
+      </div>
+    </div>
+    <div class="mosaic">
+      <div class="tile t1" data-foto="grande">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <rect x="10" y="20" width="180" height="190" rx="4" fill="none" stroke="#1C1B19" stroke-width="3"/>
+          <rect x="10" y="20" width="180" height="34" fill="#1C1B19"/>
+          <text x="100" y="44" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-size="18" font-weight="500" letter-spacing="5" fill="#FAF9F6">REGINA</text>
+          <rect x="28" y="72" width="62" height="120" fill="none" stroke="#1C1B19" stroke-width="3"/>
+          <rect x="110" y="72" width="62" height="120" fill="none" stroke="#1C1B19" stroke-width="3"/>
+          <circle cx="45" cy="196" r="14" fill="#1C1B19" opacity=".35"/>
+          <circle cx="155" cy="196" r="14" fill="#1C1B19" opacity=".35"/>
+        </svg>
+        <small>Foto della vetrina</small>
+      </div>
+      <div class="tile t2" data-foto="piccola1">
+        <svg viewBox="0 0 120 90" aria-hidden="true">
+          <ellipse cx="60" cy="72" rx="52" ry="10" fill="#FAF9F6"/>
+          <rect x="22" y="44" width="76" height="12" rx="6" fill="#C9934F"/>
+          <rect x="24" y="33" width="72" height="12" rx="6" fill="#D6A35E"/>
+          <rect x="26" y="22" width="68" height="12" rx="6" fill="#C9934F"/>
+          <path d="M30 22c8-8 52-8 60 0c-6 4-10 2-14 8c-4-6-10-2-16 4c-6-6-12-2-16-4c-4-6-10-2-14-8z" fill="#8FAE5C"/>
+        </svg>
+        <small>Pancake al pistacchio</small>
+      </div>
+      <div class="tile t3" data-foto="piccola2">
+        <svg viewBox="0 0 120 90" aria-hidden="true">
+          <ellipse cx="42" cy="70" rx="32" ry="7" fill="#FAF9F6"/>
+          <path d="M18 38h46v12a18 18 0 0 1-18 18H36a18 18 0 0 1-18-18z" fill="#FAF9F6" stroke="#7A5A34" stroke-width="2.5"/>
+          <path d="M64 42h5a7 7 0 0 1 0 14h-6" fill="none" stroke="#7A5A34" stroke-width="2.5"/>
+          <ellipse cx="41" cy="38" rx="23" ry="5" fill="#C89B6A"/>
+          <path d="M78 66c2-16 14-26 30-26c-2 16-14 26-30 26z" fill="#D9A354"/>
+        </svg>
+        <small>Cappuccino e brioche</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="storia">
+    <div class="wrap">
+      <figure class="staff" id="storia-foto" hidden></figure>
+      <div>
+        <p class="since" id="storia-anno" hidden></p>
+        <h2 id="storia-titolo"></h2>
+        <div id="storia-testo"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap spec" aria-labelledby="spec-title">
+    <h2 id="spec-title" class="serif" style="margin:0 0 28px; font-weight:400; letter-spacing:.04em; font-size:clamp(26px,3vw,38px)">Perché passare da noi</h2>
+    <div class="spec-list">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15c2-6 6-9 9-9s7 3 9 9c-3 2-6 3-9 3s-6-1-9-3z"/><path d="M8 11l2 5M12 9v7M16 11l-2 5"/></svg>
+        <h3>Brioche farcite al momento</h3>
+        <p>Crema, pistacchio o marmellata, riempite davanti a te.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v3M12 3v3"/></svg>
+        <h3>Cappuccino fatto bene</h3>
+        <p>Espresso e tutte le varianti, al banco o seduto.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10a5 5 0 0 1 10 0"/><path d="M6 10h12l-6 11z"/></svg>
+        <h3>Pancake e focacce</h3>
+        <p>Pancake al pistacchio, al cioccolato o con gelato. Focacce farcite per il pranzo veloce.</p>
+      </div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="12" rx="3"/><path d="M8 20l2-4M16 20l-2-4M5 11h14"/></svg>
+        <h3>Vicino alla stazione</h3>
+        <p>Appena sceso dal treno a Como San Giovanni, sei già da noi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap menu" id="menu">
+    <div class="head">
+      <h2>Menu</h2>
+      <p id="nota-menu"></p>
+    </div>
+    <div class="cols" id="menu-cols"></div>
+    <div class="menu-toggle"><button type="button" class="btn btn-line" id="menu-toggle" aria-controls="menu-cols" aria-expanded="false" hidden>Vedi il menu completo</button></div>
+    <ul class="gallery" id="galleria" aria-label="Foto dal bancone"></ul>
+  </section>
+
+  <section class="wrap services" id="eventi" aria-labelledby="eventi-titolo">
+    <div class="head"><h2 id="eventi-titolo"></h2></div>
+    <p class="intro" id="eventi-intro"></p>
+    <ul class="svc" id="eventi-voci"></ul>
+    <div class="svc-cta">
+      <a class="btn btn-fill" data-tel href="#">Chiama per ordinare</a>
+      <p id="eventi-preavviso"></p>
+    </div>
+  </section>
+
+  <section class="reviews" id="recensioni">
+    <div class="wrap">
+      <div class="head">
+        <h2>Cosa dicono di noi</h2>
+        <a data-maps href="#" target="_blank" rel="noopener">Leggi tutte le recensioni su Google</a>
+      </div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <section class="wrap where" id="dove">
+    <div>
+      <h2>Dove siamo</h2>
+      <dl>
+        <div><dt>Indirizzo</dt><dd id="indirizzo"></dd></div>
+        <div><dt>Telefono</dt><dd><a data-tel data-tel-text href="#"></a></dd></div>
+        <div><dt>Orari</dt><dd><ul class="hours" id="orari"></ul><small id="avviso-orari"></small></dd></div>
+      </dl>
+      <div class="ctas">
+        <a class="btn btn-fill" data-maps href="#" target="_blank" rel="noopener">Apri in Google Maps</a>
+        <a class="btn btn-line" data-instagram href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div class="map">
+      <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mappa schematica: Bar Regina in Via Borgo Vico, vicino alla stazione Como San Giovanni">
+        <path d="M-20 300 L640 120" stroke="#FAF9F6" stroke-width="26"/>
+        <path d="M150 -20 L260 420" stroke="#FAF9F6" stroke-width="14"/>
+        <path d="M420 -20 L380 420" stroke="#FAF9F6" stroke-width="10"/>
+        <text x="470" y="150" font-size="14" fill="#6B665E" font-family="DM Sans, sans-serif" transform="rotate(-15 470 150)">Via Borgo Vico</text>
+        <rect x="40" y="320" width="120" height="44" rx="10" fill="#FAF9F6"/>
+        <text x="100" y="347" text-anchor="middle" font-size="13" fill="#6B665E" font-family="DM Sans, sans-serif">Stazione S. Giovanni</text>
+        <g transform="translate(300 212)">
+          <path d="M0 0c-16-20-24-32-24-44a24 24 0 0 1 48 0c0 12-8 24-24 44z" fill="#1C1B19"/>
+          <circle cx="0" cy="-44" r="9" fill="#FAF9F6"/>
+        </g>
+      </svg>
+      <iframe title="Mappa: Bar Regina, Via Borgo Vico 19, Como" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Bar+Regina,+Via+Borgo+Vico+19,+22100+Como&hl=it&z=16&output=embed"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:20px">REGINA</span>
+    <span id="footer-info"></span>
+  </div>
+</footer>
+
+<script src="dati.js"></script>
+<script>
+(function () {
+  if (typeof DATI === "undefined") return;
+  var d = DATI;
+  function $(sel) { return document.querySelector(sel); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  // Menu a tendina (solo telefono)
+  var head = document.querySelector("header"), mb = document.querySelector(".menu-btn");
+  function chiudiMenu() { head.classList.remove("aperto"); mb.setAttribute("aria-expanded", "false"); mb.setAttribute("aria-label", "Apri il menu"); }
+  mb.addEventListener("click", function () {
+    var aperto = head.classList.toggle("aperto");
+    mb.setAttribute("aria-expanded", aperto ? "true" : "false");
+    mb.setAttribute("aria-label", aperto ? "Chiudi il menu" : "Apri il menu");
+  });
+  document.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", chiudiMenu); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") chiudiMenu(); });
+
+  // Contatti e link
+  document.querySelectorAll("[data-tel]").forEach(function (a) {
+    a.href = "tel:" + d.info.telefonoLink;
+    if (a.hasAttribute("data-tel-text")) a.textContent = d.info.telefono;
+  });
+  document.querySelectorAll("[data-instagram]").forEach(function (a) {
+    if (d.info.instagram) a.href = d.info.instagram; else a.remove();
+  });
+  document.querySelectorAll("[data-maps]").forEach(function (a) { a.href = d.info.mapsLink; });
+  $("#indirizzo").textContent = d.info.indirizzo;
+  $("#footer-info").textContent = d.info.indirizzo + (d.info.piva ? " · " + d.info.piva : "");
+
+  // Chi siamo
+  var cs = d.chiSiamo || {};
+  $("#storia-titolo").textContent = cs.titolo || "";
+  (cs.paragrafi || []).forEach(function (t) { if (t) $("#storia-testo").appendChild(el("p", "", t)); });
+  if (cs.annoApertura) { $("#storia-anno").textContent = "Dal " + cs.annoApertura; $("#storia-anno").hidden = false; }
+  if (cs.fotoPersonale) {
+    var fs = new Image(); fs.src = "foto/" + cs.fotoPersonale; fs.alt = cs.descrizioneFotoPersonale || ""; fs.loading = "lazy";
+    $("#storia-foto").appendChild(fs); $("#storia-foto").hidden = false;
+    if (cs.didascaliaFotoPersonale) $("#storia-foto").appendChild(el("figcaption", "", cs.didascaliaFotoPersonale));
+    $("#storia-foto").parentNode.classList.add("con-foto");
+  }
+
+  // Valutazione
+  $("#voto").textContent = d.valutazione.voto;
+  $("#num-recensioni").textContent = d.valutazione.numeroRecensioni;
+
+  // Orari (evidenzia il giorno di oggi)
+  var oggi = (new Date().getDay() + 6) % 7; // 0 = lunedì
+  var ul = $("#orari");
+  d.orari.forEach(function (o, i) {
+    var li = el("li", i === oggi ? "today" : "");
+    li.appendChild(el("span", "", o.giorno));
+    li.appendChild(el("span", "", o.ore || "Chiuso"));
+    ul.appendChild(li);
+  });
+  $("#avviso-orari").textContent = d.avvisoOrari || "";
+
+  // Menu
+  $("#nota-menu").textContent = d.notaMenu || "";
+  // Versione corta: solo i prodotti con top: true. Il pulsante mostra il menu completo.
+  var cols = $("#menu-cols"), nascosti = 0;
+  cols.classList.add("menu-compatto");
+  d.menu.forEach(function (cat) {
+    var haTop = cat.prodotti.some(function (p) { return p.top; });
+    var col = el("div", haTop ? "" : "extra");
+    col.appendChild(el("h3", "", cat.categoria));
+    if (cat.legenda) col.appendChild(el("p", "cat-legenda", cat.legenda));
+    cat.prodotti.forEach(function (p) {
+      var row = el("div", p.top ? "row" : "row extra");
+      if (!p.top) nascosti++;
+      var nome = el("span", "", p.nome);
+      if (p.dettaglio) nome.appendChild(el("small", "", p.dettaglio));
+      row.appendChild(nome);
+      row.appendChild(el("span", "", p.prezzo ? "€ " + p.prezzo : ""));
+      col.appendChild(row);
+    });
+    if (cat.nota) col.appendChild(el("p", "cat-nota extra", cat.nota));
+    cols.appendChild(col);
+  });
+  var tog = $("#menu-toggle");
+  if (nascosti) {
+    tog.hidden = false;
+    tog.addEventListener("click", function () {
+      var aperto = cols.classList.toggle("menu-compatto") === false;
+      tog.setAttribute("aria-expanded", aperto ? "true" : "false");
+      tog.textContent = aperto ? "Mostra solo i più richiesti" : "Vedi il menu completo";
+      if (!aperto) $("#menu").scrollIntoView();
+    });
+  }
+
+  // Recensioni (salta quelle vuote)
+  var q = $("#quotes");
+  d.recensioni.filter(function (r) { return r.testo; }).forEach(function (r) {
+    var f = el("figure");
+    var s = el("span", "stars", "★★★★★"); s.setAttribute("aria-label", "5 stelle su 5");
+    f.appendChild(s);
+    f.appendChild(el("blockquote", "", "«" + r.testo + "»"));
+    f.appendChild(el("figcaption", "", (r.autore || "Cliente") + ", su Google"));
+    q.appendChild(f);
+  });
+
+  // Su ordinazione / eventi
+  var sv = d.servizi;
+  if (!sv || !sv.voci || !sv.voci.length) { $("#eventi").remove(); var ln = document.querySelector('nav a[href="#eventi"]'); if (ln) ln.remove(); }
+  else {
+    var icone = [
+      '<path d="M3 15c2-6 6-9 9-9s7 3 9 9c-3 2-6 3-9 3s-6-1-9-3z"/><path d="M8 11l2 5M12 9v7M16 11l-2 5"/>',
+      '<path d="M4 18h16"/><path d="M6 18v-4a6 6 0 0 1 12 0v4"/><path d="M12 8V5M10 5h4"/>',
+      '<path d="M8 3l1 4M16 3l-1 4"/><path d="M5 21l2-14h10l2 14z"/><path d="M9 12h6"/>'
+    ];
+    $("#eventi-titolo").textContent = sv.titolo || "";
+    $("#eventi-intro").textContent = sv.intro || "";
+    $("#eventi-preavviso").textContent = sv.preavviso || "";
+    sv.voci.forEach(function (v, i) {
+      var li = el("li");
+      li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icone[i % icone.length] + '</svg>';
+      li.appendChild(el("h3", "", v.titolo));
+      li.appendChild(el("p", "", v.testo));
+      $("#eventi-voci").appendChild(li);
+    });
+  }
+
+  // Galleria
+  var gal = $("#galleria");
+  (d.galleria || []).forEach(function (g) {
+    if (!g.file) return;
+    var li = el("li"), img = new Image();
+    img.src = "foto/" + g.file; img.alt = g.descrizione || ""; img.loading = "lazy";
+    li.appendChild(img); gal.appendChild(li);
+  });
+  if (!gal.children.length) gal.remove();
+
+  // Foto: sostituisce l'illustrazione se il file è indicato
+  document.querySelectorAll("[data-foto]").forEach(function (tile) {
+    var f = d.foto[tile.getAttribute("data-foto")];
+    if (!f || !f.file) return;
+    var img = new Image();
+    img.src = "foto/" + f.file;
+    img.alt = f.descrizione || "";
+    img.loading = "lazy";
+    img.onload = function () { tile.classList.add("has-photo"); };
+    tile.appendChild(img);
+  });
+})();
+</script>
+</body>
+</html>

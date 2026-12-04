@@ -1,0 +1,2 @@
+Metti qui le foto del sito, poi scrivi il nome del file in dati.js (sezione "foto").
+Esempio: foto/pancake.jpg  ->  pancake: "pancake.jpg"
